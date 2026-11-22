@@ -27,6 +27,7 @@ public final class MosaicMixinBootstrap {
         MixinScanner.Result found = MixinScanner.scan(Path.of("plugins"));
 
         loader.setMixinSources(found.jars().toArray(new URL[0]));
+        loader.setShared(MosaicPlugins.shared());
         found.configs().forEach(Mixins::addConfiguration);
         Mixins.getConfigs().forEach(entry -> entry.getConfig().decorate(FabricUtil.KEY_MOD_ID, MosaicPlugins.ownerOf(entry.getName()).replaceAll("[^A-Za-z0-9_]", "_"))); // fixes generated helpers' jvm name
         System.out.println("[Mosaic] plugin mixin configss " + found.configs());

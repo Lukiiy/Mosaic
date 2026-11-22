@@ -26,6 +26,8 @@ public final class MixinClassLoader extends URLClassLoader { // todo
     private volatile IMixinTransformer transformer;
     private volatile URLClassLoader mixinSources;
 
+    private volatile String[] shared = new String[0];
+
     public MixinClassLoader(final @NonNull URL @NonNull [] urls, final @NonNull ClassLoader parent) {
         super(urls, parent);
     }
@@ -92,6 +94,7 @@ public final class MixinClassLoader extends URLClassLoader { // todo
     private @NonNull Class<?> defineFromResource(@NonNull String name) throws ClassNotFoundException {
         String path = name.replace('.', '/') + ".class";
         URL res = findResource(path);
+        if (res == null) res = this.findShared(name, path);
         if (res == null) throw new ClassNotFoundException(name);
 
         try {
@@ -137,5 +140,20 @@ public final class MixinClassLoader extends URLClassLoader { // todo
         String base = bang > 0 ? resString.substring(resString.startsWith("jar:") ? 4 : 0, bang) : resString.substring(0, resString.length() - path.length());
 
         return URI.create(base).toURL();
+    }
+
+    void setShared(final @NonNull String @NonNull [] packages) {
+        this.shared = packages;
+    }
+
+    private @Nullable URL findShared(final @NonNull String name, final @NonNull String path) {
+        URLClassLoader sources = this.mixinSources;
+        if (sources == null) return null;
+
+        for (String pkg : this.shared) {
+            if (name.startsWith(pkg)) return sources.findResource(path);
+        }
+
+        return null;
     }
 }

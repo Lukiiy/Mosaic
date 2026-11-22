@@ -9,6 +9,7 @@ import org.jspecify.annotations.NonNull;
 public final class MosaicPlugins { // registry, ig
     private static final Map<String, List<String>> MOSAIC = new ConcurrentHashMap<>(); // plugins that have mixin
     private static final Set<String> BLOCKED = ConcurrentHashMap.newKeySet();
+    private static final Set<String> SHARED = ConcurrentHashMap.newKeySet();
 
     private MosaicPlugins() {
 
@@ -38,5 +39,13 @@ public final class MosaicPlugins { // registry, ig
 
     static @NonNull String ownerOf(final @NonNull String config) {
         return MOSAIC.entrySet().stream().filter(e -> e.getValue().contains(config)).map(Map.Entry::getKey).findFirst().orElse("Mosaic");
+    }
+
+    static void share(final @NonNull String pkg) {
+        SHARED.add(pkg + ".");
+    }
+
+    static @NonNull String @NonNull [] shared() {
+        return SHARED.toArray(String @NonNull []::new);
     }
 }

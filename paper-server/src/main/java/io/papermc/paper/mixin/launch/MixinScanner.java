@@ -3,6 +3,7 @@ package io.papermc.paper.mixin.launch;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -11,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.jspecify.annotations.NonNull;
 import org.yaml.snakeyaml.LoaderOptions;
@@ -18,6 +21,8 @@ import org.yaml.snakeyaml.Yaml;
 import org.yaml.snakeyaml.constructor.SafeConstructor;
 
 public final class MixinScanner {
+    public static final Pattern PACKAGE = Pattern.compile("\"package\"\\s*:\\s*\"([^\"]+)\"");
+
     private static final MosaicMixinLogger LOGGER = new MosaicMixinLogger();
     private static final String CONF_KEY = "mixin-config";
 
@@ -75,6 +80,12 @@ public final class MixinScanner {
                 MosaicPlugins.block(plugin, missing + " does not have a mixin config.");
 
                 return List.of();
+            }
+
+            for (String config : configs) try (InputStream in = jarFile.getInputStream(jarFile.getJarEntry(config))) {
+                Matcher match = PACKAGE.matcher(new String(in.readAllBytes(), StandardCharsets.UTF_8));
+
+                if (match.find()) MosaicPlugins.share(match.group(1));
             }
 
             MosaicPlugins.register(plugin, configs);
