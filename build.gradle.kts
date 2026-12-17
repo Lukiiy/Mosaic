@@ -47,7 +47,6 @@ subprojects {
     }
 
     repositories {
-        mavenCentral()
         maven(paperMavenPublicUrl)
         maven("https://maven.fabricmc.net/")
     }

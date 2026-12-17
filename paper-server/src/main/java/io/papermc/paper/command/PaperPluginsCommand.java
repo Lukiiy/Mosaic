@@ -78,7 +78,7 @@ public class PaperPluginsCommand {
     public static LiteralCommandNode<CommandSourceStack> create() {
         final PaperPluginsCommand command = new PaperPluginsCommand();
         return Commands.literal("plugins")
-            .requires(source -> source.getSender().hasPermission("bukkit.command.plugins"))
+            .requires(Commands.hasPermission("bukkit.command.plugins"))
             .executes(command::execute)
             .build();
     }
