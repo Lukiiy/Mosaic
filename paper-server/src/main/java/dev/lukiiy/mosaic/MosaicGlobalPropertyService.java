@@ -1,4 +1,4 @@
-package io.papermc.paper.mixin.launch;
+package dev.lukiiy.mosaic;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;

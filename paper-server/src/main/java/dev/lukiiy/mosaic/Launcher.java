@@ -1,4 +1,4 @@
-package io.papermc.paper.mixin.launch;
+package dev.lukiiy.mosaic;
 
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;

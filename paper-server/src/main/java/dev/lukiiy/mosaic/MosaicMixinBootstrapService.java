@@ -1,4 +1,4 @@
-package io.papermc.paper.mixin.launch;
+package dev.lukiiy.mosaic;
 
 import org.jspecify.annotations.NonNull;
 import org.spongepowered.asm.service.IMixinServiceBootstrap;

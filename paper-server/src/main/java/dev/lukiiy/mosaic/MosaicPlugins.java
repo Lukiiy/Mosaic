@@ -1,4 +1,4 @@
-package io.papermc.paper.mixin.launch;
+package dev.lukiiy.mosaic;
 
 import java.util.List;
 import java.util.Map;

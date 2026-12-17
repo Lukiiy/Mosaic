@@ -1,4 +1,4 @@
-package io.papermc.paper.mixin.launch;
+package dev.lukiiy.mosaic;
 
 import com.llamalad7.mixinextras.MixinExtrasBootstrap;
 import java.lang.reflect.Method;

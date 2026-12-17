@@ -1,7 +1,7 @@
 package io.papermc.paper.plugin.storage;
 
 import com.mojang.logging.LogUtils;
-import io.papermc.paper.mixin.launch.MosaicPlugins;
+import dev.lukiiy.mosaic.MosaicPlugins;
 import io.papermc.paper.plugin.provider.entrypoint.DependencyContext;
 import io.papermc.paper.plugin.entrypoint.dependency.DependencyContextHolder;
 import io.papermc.paper.plugin.entrypoint.strategy.ProviderConfiguration;

@@ -248,7 +248,7 @@ fun TaskContainer.registerRunTask(
     block: JavaExec.() -> Unit
 ): TaskProvider<JavaExec> = register<JavaExec>(name) {
     group = "runs"
-    mainClass.set("io.papermc.paper.mixin.launch.Launcher")
+    mainClass.set("dev.lukiiy.mosaic.Launcher")
     standardInput = System.`in`
     workingDir = rootProject.layout.projectDirectory
         .dir(providers.gradleProperty("paper.runWorkDir").getOrElse("run"))
