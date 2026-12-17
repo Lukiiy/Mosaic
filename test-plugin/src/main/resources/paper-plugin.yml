@@ -10,3 +10,4 @@ loader: io.papermc.testplugin.TestPluginLoader
 defaultPerm: FALSE
 permissions:
 dependencies:
+mixinConfig: testplugin.mixins.json
