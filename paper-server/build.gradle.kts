@@ -168,14 +168,14 @@ tasks.jar {
         val date = git.exec(providers, "show", "-s", "--format=%ci", gitHash).get().trim()
         val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
         attributes(
-            "Main-Class" to "org.bukkit.craftbukkit.Main",
+            "Main-Class" to "dev.lukiiy.mosaic.Launcher",
             "Implementation-Title" to "Mosaic",
             "Implementation-Version" to implementationVersion,
             "Implementation-Vendor" to date,
             "Specification-Title" to "Mosaic",
             "Specification-Version" to project.version,
-            "Specification-Vendor" to "Paper Team (+ Lukiiy)",
-            "Brand-Id" to "papermc:paper",
+            "Specification-Vendor" to "Mosaic Team",
+            "Brand-Id" to "mosaic:mosaic",
             "Brand-Name" to "Mosaic",
             "Build-Number" to (build ?: ""),
             "Build-Time" to buildTime.toString(),
