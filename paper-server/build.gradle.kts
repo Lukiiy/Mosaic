@@ -24,7 +24,7 @@ dependencies {
 paperweight {
     minecraftVersion = providers.gradleProperty("mcVersion")
     gitFilePatches = false
-    mainClass = "io.papermc.paper.mixin.launch.Launcher"
+    mainClass = "dev.lukiiy.mosaic.Launcher"
 
     //updatingMinecraft {
     //    oldPaperCommit = "26e0e6344fe7625e70cdf32b89e7aea11d6fb3b2"
