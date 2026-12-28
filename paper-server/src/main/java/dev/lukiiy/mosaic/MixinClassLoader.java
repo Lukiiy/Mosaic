@@ -18,7 +18,7 @@ public final class MixinClassLoader extends URLClassLoader { // todo
     private static final String[] BRIDGED = {
         "org.spongepowered.asm.",
         "org.objectweb.asm.",
-        "io.papermc.paper.mixin.launch.",
+        "dev.lukiiy.mosaic.",
         "com.llamalad7.mixinextras."
     };
 
