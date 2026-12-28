@@ -123,9 +123,9 @@ public class PaperPluginsCommand {
         final Component pluginName = Component.text(name, fromStatus(provider))
             .clickEvent(ClickEvent.runCommand("/version " + name));
 
-        if (MosaicPlugins.is(name)) builder.append(MOSAIC_PLUGIN_SYMBOL);
-
         builder.append(pluginName);
+
+        if (MosaicPlugins.is(name)) builder.append(MOSAIC_PLUGIN_SYMBOL);
 
         return builder.build();
     }
