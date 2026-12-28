@@ -29,8 +29,8 @@ public final class MosaicMixinBootstrap {
         loader.setMixinSources(found.jars().toArray(new URL[0]));
         loader.setShared(MosaicPlugins.shared());
         found.configs().forEach(Mixins::addConfiguration);
-        Mixins.getConfigs().forEach(entry -> entry.getConfig().decorate(FabricUtil.KEY_MOD_ID, MosaicPlugins.ownerOf(entry.getName()).replaceAll("[^A-Za-z0-9_]", "_"))); // fixes generated helpers' jvm name
-        System.out.println("[Mosaic] plugin mixin configss " + found.configs());
+        Mixins.getConfigs().forEach(entry -> entry.getConfig().decorate(FabricUtil.KEY_MOD_ID, MosaicPlugins.ownerOf(entry.getName()).replaceAll("[^A-Za-z0-9_]", "_"))); // Fixes generated helpers' jvm name
+        System.out.println("[Mosaic] plugin mixin configs " + found.configs());
 
         try {
             Method invok = MixinEnvironment.class.getDeclaredMethod("gotoPhase", MixinEnvironment.Phase.class);
