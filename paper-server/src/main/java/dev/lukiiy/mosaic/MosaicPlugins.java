@@ -4,12 +4,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 public final class MosaicPlugins { // registry, ig
     private static final Map<String, List<String>> MOSAIC = new ConcurrentHashMap<>(); // plugins that have mixin
     private static final Set<String> BLOCKED = ConcurrentHashMap.newKeySet();
     private static final Set<String> SHARED = ConcurrentHashMap.newKeySet();
+    private static volatile @Nullable Function<String, Class<?>> pluginLookup;
 
     private MosaicPlugins() {
 
@@ -47,5 +50,10 @@ public final class MosaicPlugins { // registry, ig
 
     static @NonNull String @NonNull [] shared() {
         return SHARED.toArray(String @NonNull []::new);
+    }
+
+    /** Launcher & paper bridge */
+    public static void setPluginLookup(@Nullable Function<String, @Nullable Class<?>> lookup) {
+        pluginLookup = lookup;
     }
 }
