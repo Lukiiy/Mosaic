@@ -13,6 +13,7 @@ public final class MosaicPlugins { // registry, ig
     private static final Set<String> BLOCKED = ConcurrentHashMap.newKeySet();
     private static final Set<String> SHARED = ConcurrentHashMap.newKeySet();
     private static volatile @Nullable Function<String, Class<?>> pluginLookup;
+    private static final ThreadLocal<Boolean> LOOKING = new ThreadLocal<>();
 
     private MosaicPlugins() {
 
@@ -55,5 +56,19 @@ public final class MosaicPlugins { // registry, ig
     /** Launcher & paper bridge */
     public static void setPluginLookup(@Nullable Function<String, @Nullable Class<?>> lookup) {
         pluginLookup = lookup;
+    }
+
+    /** Finds a class through the loader. Returns null if the class isn't found or already looking (becasue it would probably cause an infinite loop here) */
+    static @Nullable Class<?> findPluginClass(final String name) {
+        Function<String, @Nullable Class<?>> lookup = pluginLookup;
+
+        if (lookup == null || LOOKING.get() != null) return null;
+        LOOKING.set(Boolean.TRUE);
+
+        try {
+            return lookup.apply(name);
+        } finally {
+            LOOKING.remove();
+        }
     }
 }
