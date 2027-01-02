@@ -82,7 +82,17 @@ public final class MixinClassLoader extends URLClassLoader { // todo
 
                 String path = name.replace('.', '/') + ".class";
 
-                clazz = this.getParent().getResource(path) != null ? this.getParent().loadClass(name) : this.defineFromResource(name);
+                if (this.getParent().getResource(path) != null) {
+                    clazz = this.getParent().loadClass(name); // java classes
+                } else {
+                    try {
+                        clazz = this.defineFromResource(name);
+                    } catch (final ClassNotFoundException e) {
+                        clazz = MosaicPlugins.findPluginClass(name); // try to see if it's a class from a plugin.
+
+                        if (clazz == null) throw e;
+                    }
+                }
             }
 
             if (resolve) this.resolveClass(clazz);
