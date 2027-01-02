@@ -1,5 +1,6 @@
 package io.papermc.paper.plugin.entrypoint.classloader.group;
 
+import dev.lukiiy.mosaic.MosaicPlugins;
 import io.papermc.paper.plugin.provider.classloader.ClassLoaderAccess;
 import io.papermc.paper.plugin.provider.classloader.ConfiguredPluginClassLoader;
 import io.papermc.paper.plugin.provider.classloader.PaperClassLoaderStorage;
@@ -21,6 +22,16 @@ public final class PaperPluginClassLoaderStorage implements PaperClassLoaderStor
 
     public PaperPluginClassLoaderStorage() {
         this.groups.add(this.globalGroup);
+
+        MosaicPlugins.setPluginLookup((name) -> {
+            for (ConfiguredPluginClassLoader loader : this.globalGroup.getClassLoaders()) {
+                try {
+                    return loader.loadClass(name, false, false, true);
+                } catch (ClassNotFoundException ignored) {} // not this one!
+            }
+
+            return null;
+        });
     }
 
     @Override
